@@ -1,0 +1,535 @@
+version: "3.1"
+
+nlu:
+- intent: saludar
+  examples: |
+    - hola
+    - buenos días
+    - buenas tardes
+    - buenas noches
+    - ayuda
+    - necesito ayuda
+    - auxilio
+    - emergencia
+    - help
+    - sos
+
+
+- intent: confirmar_llegada_unidades
+  examples: |
+    - ya llegaron
+    - ya están aquí
+    - ya llegó la ambulancia
+    - ya llegó la policía
+    - llegaron los bomberos
+    - ya veo las unidades
+    - los paramédicos ya están aquí
+    - ya llegó ayuda
+    - gracias ya llegaron
+    - perfecto ya están aquí
+    - listo ya llegaron
+    - ok ya llegó la ayuda
+    - gracias por todo ya llegaron
+    - están aquí las unidades
+    - acaban de llegar
+
+# NUEVO INTENT: Nueva emergencia diferente
+- intent: nueva_emergencia_diferente
+  examples: |
+    - nueva emergencia
+    - tengo otra emergencia
+    - emergencia diferente
+    - ahora hay otra emergencia
+    - cambió la situación es otra emergencia
+    - nueva emergencia diferente
+    - otro problema diferente
+    - necesito reportar otra cosa
+    - ahora es diferente
+
+- intent: emergencia_incendio
+  examples: |
+    - hay un incendio
+    - fuego
+    - se está quemando
+    - hay humo
+    - huele a quemado
+    - mi casa se está incendiando
+    - hay llamas
+    - todo está en llamas
+    - hay fuego
+    - incendio
+    - se quema mi edificio
+    - el bosque se está quemando
+    - explosión e incendio
+    - mi cocina se incendió
+    - humo negro saliendo
+    - incendio en [calle 5](ubicacion)
+    - fuego en [el edificio](ubicacion)
+    - se quema [mi departamento](ubicacion)
+    - incendio en [colonia centro](ubicacion)
+    - hay fuego en [avenida principal](ubicacion)
+
+- intent: emergencia_medica
+  examples: |
+    - emergencia médica
+    - alguien se desmayó
+    - ataque al corazón
+    - infarto
+    - alguien está herido
+    - hay un herido
+    - persona inconsciente
+    - necesito ambulancia
+    - está sangrando mucho
+    - tuvo un accidente
+    - se cayó
+    - no despierta
+    - ataque epiléptico
+    - convulsiones
+    - paro cardíaco
+    - dolor en el pecho
+    - quemadura grave
+    - fractura expuesta
+    - perdió el conocimiento
+    - desmayo
+    - emergencia con herido
+    - persona lesionada
+
+- intent: emergencia_seguridad
+  examples: |
+    - robo
+    - me están robando
+    - hay un ladrón
+    - asalto
+    - violencia
+    - hay una pelea
+    - disparos
+    - escuché disparos
+    - alguien tiene un arma
+    - persona sospechosa
+    - violencia doméstica
+    - secuestro
+    - amenaza
+    - me están siguiendo
+    - agresión
+    - asalto a mano armada
+    - intento de secuestro
+    - allanamiento
+    - persona armada
+    - tiroteo
+    - alguien entró a mi casa
+    - amenaza de bomba
+    - están golpeando a alguien
+    - abuso
+
+- intent: emergencia_accidente
+  examples: |
+    - accidente
+    - choque
+    - accidente de tránsito
+    - accidente automovilístico
+    - choque de autos
+    - atropellaron a alguien
+    - volcadura
+    - hay heridos en accidente
+    - accidente de moto
+    - camión volcado
+    - accidente múltiple
+    - choque frontal
+    - salió del camino
+    - cayó un puente
+    - accidente en [carretera](ubicacion)
+    - choque en [avenida principal](ubicacion)
+    - volcadura en [autopista](ubicacion)
+    - 2 autos chocaron
+    - hay un accidente
+    - chocaron varios carros
+
+- intent: proporcionar_ubicacion
+  examples: |
+    - estoy en [calle Juárez 123](ubicacion)
+    - [colonia centro](ubicacion)
+    - en [el parque central](ubicacion)
+    - [avenida principal](ubicacion)
+    - edificio en [calle 5 y 10](ubicacion)
+    - [frente al hospital](ubicacion)
+    - [plaza comercial](ubicacion)
+    - en [mi casa](ubicacion)
+    - [calle Morelos 456](ubicacion)
+    - [esquina de Reforma e Hidalgo](ubicacion)
+    - [colonia las Flores](ubicacion)
+    - cerca de [la escuela](ubicacion)
+    - en [carretera km 15](ubicacion)
+    - [edificio Torremolinos piso 8](ubicacion)
+    - la ubicación es [calle robles](ubicacion)
+    - estamos en [No.710](ubicacion)
+
+- intent: proporcionar_personas
+  examples: |
+    - [una persona](numero_personas)
+    - [dos personas](numero_personas)
+    - [tres personas](numero_personas)
+    - hay [5 personas](numero_personas)
+    - somos [cuatro](numero_personas)
+    - solo yo
+    - yo solo
+    - varias personas
+    - no sé cuántas
+    - muchas personas
+    - [diez personas](numero_personas) aproximadamente
+    - creo que [seis](numero_personas)
+    - [un niño](numero_personas)
+    - [dos adultos](numero_personas)
+    - [2 heridos](numero_personas)
+    - hay [3 heridos](numero_personas)
+
+- intent: afirmar
+  examples: |
+    - sí
+    - si
+    - afirmativo
+    - correcto
+    - así es
+    - exacto
+    - puede evacuar
+    - puedo salir
+    - está consciente
+    - está respirando
+    - hay sangrado
+    - hay heridos
+    - puede moverse
+    - claro
+    - por supuesto
+    - ok
+    - está bien
+    - confirmo
+    - ya lo hice
+    - ya está
+    - listo
+    - hecho
+    - ya separé
+    - ya controlé
+    - ya lo hago
+    - ya está así
+    - entendido lo haré
+
+- intent: negar
+  examples: |
+    - no
+    - negativo
+    - no puedo
+    - no está
+    - no responde
+    - no hay
+    - no puedo salir
+    - no puede moverse
+    - inconsciente
+    - no hay sangrado
+    - no puedo evacuar
+    - no es seguro
+    - no hay heridos
+    - ninguno consciente
+    - no lo hice aún
+    - aún no
+    - todavía no
+    - no puedo hacerlo
+    - no sé cómo
+    - no me deja
+    - no tengo
+    - no alcanza
+
+- intent: reportar_estado
+  examples: |
+    - empeora
+    - está peor
+    - está mejor
+    - el fuego crece
+    - hay más humo
+    - llegó más gente
+    - están llegando
+    - ya puedo ver las sirenas
+    - escucho las sirenas
+    - se calmó
+    - sigue igual
+    - no cambia nada
+    - se agrava
+    - mejora un poco
+
+- intent: despedida
+  examples: |
+    - gracias
+    - muchas gracias
+    - gracias por la ayuda
+    - adiós
+    - hasta luego
+    - ok gracias
+    - entendido gracias
+
+- intent: emergencia_intoxicacion
+  examples: |
+    - intoxicación
+    - envenenamiento
+    - tomó veneno
+    - ingirió algo tóxico
+    - se intoxicó
+    - comió algo en mal estado
+    - intoxicación alimentaria
+    - tomó productos de limpieza
+    - se envenenó
+    - ingirió químicos
+    - tomó pastillas equivocadas
+    - intoxicación por gas
+    - inhaló algo tóxico
+    - envenenado
+    - comida en mal estado
+    - toxinas
+
+- intent: emergencia_ahogamiento
+  examples: |
+    - se está ahogando
+    - ahogamiento
+    - alguien se cayó al agua
+    - no puede respirar en el agua
+    - está en el agua y no puede nadar
+    - se está hundiendo
+    - casi se ahoga
+    - tragó mucha agua
+    - ahogándose en la piscina
+    - cayó al río
+    - emergencia en el agua
+    - persona en el agua
+    - ahogándose
+    - se ahoga
+
+- intent: persona_no_respira
+  examples: |
+    - no respira
+    - no está respirando
+    - dejó de respirar
+    - no respira bien
+    - le falta el aire
+    - paro respiratorio
+    - asfixia
+    - no puede respirar
+    - dificultad para respirar
+    - se está asfixiando
+    - está asfixiado
+    - no le entra aire
+
+- intent: emergencia_electrocucion
+  examples: |
+    - electrocución
+    - choque eléctrico
+    - lo electrocutaron
+    - tocó un cable
+    - descarga eléctrica
+    - está pegado a la corriente
+    - cable eléctrico
+    - quedó pegado al cable
+    - corriente eléctrica
+    - electrocutado
+    - un niño se está electrocutando
+    - hay un niño electrocutándose
+
+- intent: emergencia_mordedura
+  examples: |
+    - mordedura
+    - lo mordió un perro
+    - mordida de animal
+    - ataque de perro
+    - lo mordió
+    - mordedura de serpiente
+    - picadura de alacrán
+    - ataque animal
+    - mordió un gato
+    - animal rabioso
+    - picadura
+    - me mordió
+    - ataque de mascota
+    - un perro mordió a un niño
+    - perro atacó a mi hijo
+    - mi perro mordió a alguien
+    - mordida profunda
+    - el perro no suelta
+    - perro rabioso mordió
+    - gato arañó y mordió
+    - animal salvaje atacó
+    - mordida sangrante
+
+- intent: emergencia_parto
+  examples: |
+    - va a dar a luz
+    - está en trabajo de parto
+    - va a nacer el bebé
+    - parto
+    - emergencia de embarazo
+    - está dando a luz
+    - el bebé viene
+    - contracciones muy seguidas
+    - rompió fuente
+    - parto de emergencia
+    - nacimiento
+    - bebé viene
+    - contracciones
+
+- intent: emergencia_derrame
+  examples: |
+    - derrame cerebral
+    - ACV
+    - accidente cerebrovascular
+    - no puede mover un lado del cuerpo
+    - rostro caído
+    - habla extraño
+    - confusión repentina
+    - no habla bien
+    - parálisis facial
+    - brazo paralizado
+    - síntomas de derrame
+    - ictus
+    - embolia cerebral
+
+- intent: emergencia_sobredosis
+  examples: |
+    - sobredosis
+    - tomó muchas pastillas
+    - overdose
+    - consumió drogas en exceso
+    - intoxicación por medicamentos
+    - tomó medicamentos de más
+    - sobredosis de medicamento
+    - consumió sustancias ilegales
+    - está inconsciente por drogas
+    - exceso de drogas
+    - demasiados medicamentos
+
+- intent: emergencia_arma_blanca
+  examples: |
+    - lo apuñalaron
+    - herida de cuchillo
+    - navajaso
+    - puñalada
+    - herida de arma blanca
+    - está clavado un cuchillo
+    - tiene un objeto clavado
+    - herida penetrante
+    - lo acuchillaron
+
+- intent: emergencia_desastre_natural
+  examples: |
+    - terremoto
+    - sismo
+    - temblor
+    - inundación
+    - se inundó
+    - huracán
+    - tornado
+    - desastre natural
+    - deslizamiento de tierra
+    - derrumbe
+    - hay un desastre
+
+- intent: emergencia_atrapado
+  examples: |
+    - persona atrapada
+    - quedó atrapado en escombros
+    - atrapado en el ascensor
+    - cayeron escombros
+    - quedó bajo escombros
+    - está enterrado
+    - no puede salir del lugar
+    - atrapado en el edificio
+    - quedó encerrado
+    - no puede moverse de ahí
+    - bloqueado
+    - encerrado
+    - bajo escombros
+
+- intent: pregunta_usuario
+  examples: |
+    - qué hago
+    - cómo lo ayudo
+    - qué debo hacer
+    - puedo moverlo
+    - debo darle agua
+    - puedo darle algo
+    - es seguro
+    - cuánto tardan
+    - ya vienen
+    - cuándo llegan
+    - qué más puedo hacer
+    - está bien si
+    - puedo tocarlo
+    - lo muevo
+    - le doy respiración
+    - hago RCP
+    - llamo a alguien más
+    - aviso a la familia
+    - qué pasa si
+    - y si empeora
+    - está sangrando mucho qué hago
+    - se desmayó qué hago
+    - tiene fiebre alta
+    - vomita sangre
+    - no se mueve
+    - puedo usar agua
+    - debo apagar el fuego
+    - cómo detengo el sangrado
+    - lo puedo levantar
+    - le doy de beber
+    - abro la ventana
+    - llamo a otros
+    - qué hago ahora
+    - es peligroso
+    - puedo entrar
+    - puedo mover a algún herido
+    - está muy asustado
+    - no para de llorar
+    - está muy nervioso
+    - cómo lo calmo
+    - qué le digo
+    - cómo tranquilizo
+    - está en pánico
+    - no quiere que lo toque
+    - tiene mucho miedo
+    - grita mucho
+    - está temblando
+    - no se deja ayudar
+    - cómo le hablo
+    - qué palabras uso
+    - está histérico
+
+- intent: expresar_ansiedad
+  examples: |
+    - estoy nervioso
+    - tengo miedo
+    - no sé qué hacer
+    - estoy asustado
+    - me da pánico
+    - estoy temblando
+    - no puedo pensar
+    - estoy muy nervioso
+    - ayúdame por favor
+    - no sé si puedo
+    - me da terror
+    - estoy desesperado
+    - no aguanto más
+    - es horrible
+    - no puedo ver esto
+    - me voy a desmayar
+    - qué hago dios mío
+
+- intent: emergencia_asma
+  examples: |
+    - crisis asmática
+    - ataque de asma
+    - no puede respirar tiene asma
+    - le falta el aire asma
+    - se ahoga del asma
+    - necesito inhalador
+    - crisis de asma
+    - le dio asma
+    - ataque asmático
+    - broncoespasmo
+    - sibilancias
+    - le silba el pecho
+    - asma severa
+    - está asmático

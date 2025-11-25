@@ -1,0 +1,220 @@
+version: "3.1"
+
+intents:
+  - saludar
+  - despedida
+  - afirmar
+  - negar
+  - emergencia_incendio
+  - emergencia_medica
+  - emergencia_seguridad
+  - emergencia_accidente
+  - emergencia_intoxicacion
+  - emergencia_ahogamiento
+  - emergencia_electrocucion
+  - emergencia_mordedura
+  - emergencia_parto
+  - emergencia_derrame
+  - emergencia_sobredosis
+  - emergencia_arma_blanca
+  - emergencia_desastre_natural
+  - emergencia_atrapado
+  - persona_no_respira
+  - pregunta_usuario
+  - proporcionar_ubicacion
+  - proporcionar_personas
+  - reportar_estado
+  - confirmar_llegada_unidades
+  - nueva_emergencia_diferente
+
+  
+
+entities:
+  - ubicacion
+  - numero_personas
+
+slots:
+  # Slot para tipo de emergencia actual
+  tipo_emergencia:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+  
+  # Slot para ubicación
+  ubicacion:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: ubicacion
+  
+  # Slot para número de personas
+  numero_personas:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: numero_personas
+  
+  # Slot para fase de la emergencia
+  fase_emergencia:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+  
+  # NUEVO: Slot para bloquear otras emergencias
+  emergencia_activa:
+    type: bool
+    influence_conversation: true
+    mappings:
+    - type: custom
+    initial_value: false
+  
+  # NUEVO: Slot para marcar emergencia cerrada
+  emergencia_cerrada:
+    type: bool
+    influence_conversation: true
+    mappings:
+    - type: custom
+    initial_value: false
+  
+  # Slot para estado de consciencia
+  esta_consciente:
+    type: bool
+    influence_conversation: true
+    mappings:
+    - type: custom
+  
+  # Slot para estado respiratorio
+  esta_respirando:
+    type: bool
+    influence_conversation: true
+    mappings:
+    - type: custom
+  
+  # Slot para presencia de sangrado
+  hay_sangrado:
+    type: bool
+    influence_conversation: true
+    mappings:
+    - type: custom
+  
+  # Slot para nivel de prioridad
+  prioridad:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+
+actions:
+  - action_respuesta_inteligente
+  - action_pregunta_contextual
+  - action_consejo_personalizado
+  - action_guardar_emergencia
+  - action_validar_ubicacion
+  - action_estado_ollama
+  - action_cerrar_emergencia
+
+responses:
+  utter_saludar:
+  - text: |
+      🚨 **SERVICIO DE EMERGENCIAS 911** 🚨
+      
+      Por favor, indique su emergencia:
+      
+      🔥 Incendio
+      🏥 Médica
+      🚔 Seguridad
+      🚗 Accidente
+      🧪 Intoxicación
+      🌊 Ahogamiento
+      ⚡ Electrocución
+      🐕 Mordedura
+      🤰 Parto
+      🧠 Derrame
+      💊 Sobredosis
+      🚑🚨ALGUNA OTRA EMERGENCIA
+      
+      📢 Mantenga la calma.
+
+  utter_solicitar_ubicacion:
+  - text: |
+      📍 **UBICACIÓN EXACTA - IMPORTANTE**
+      
+      Proporcione:
+      • Calle y número
+      • Colonia
+      • Referencias
+      
+      Ejemplo: "Calle Juárez 123, Col. Centro"
+
+  utter_solicitar_personas:
+  - text: "👥 ¿Cuántas personas involucradas?"
+
+  utter_emergencia_confirmada:
+  - text: "✅ Emergencia registrada. Siga las instrucciones:"
+
+  utter_confirmacion_unidades:
+  - text: |
+      ✅ **EMERGENCIA REGISTRADA**
+      
+      📡 Unidades despachadas
+      ⏱️ Tiempo: 5-10 minutos
+      🚨 Manténgase atento
+      
+      ¿Cambios en la situación?
+
+  utter_mantener_calma:
+  - text: "Mantenga calma. Ayuda en camino. ¿Algo más que deba saber?"
+
+  utter_despedida:
+  - text: "✅ Emergencia finalizada. Cuídese. 🚨"
+  
+  utter_emergencia_ya_activa:
+  - text: |
+      ⚠️ **YA HAY UNA EMERGENCIA ACTIVA EN PROCESO**
+      
+      Actualmente estoy atendiendo una emergencia.
+      
+      Si necesita reportar una NUEVA emergencia DIFERENTE, diga:
+      "Nueva emergencia diferente"
+      
+      De lo contrario, siga con la emergencia actual.
+  
+  # NUEVAS RESPUESTAS PARA SITUACIONES CRÍTICAS
+  utter_situacion_critica:
+  - text: |
+      🚨 **SITUACIÓN CRÍTICA DETECTADA**
+      
+      Siga estas instrucciones INMEDIATAMENTE:
+      Manténgase en línea.
+  
+  utter_unidades_despachadas:
+  - text: |
+      🚑 **UNIDADES EN CAMINO**
+      
+      ✅ Ambulancia/Patrulla despachada
+      📍 A su ubicación
+      ⏱️ ETA: 5-10 minutos
+      
+      Manténgase en línea para más instrucciones.
+  
+  utter_requiere_ubicacion_urgente:
+  - text: |
+      ⚠️ **URGENTE: NECESITO SU UBICACIÓN**
+      
+      No puedo enviar ayuda sin ubicación exacta:
+      
+      📍 Dígame:
+      1. Calle y número
+      2. Colonia o barrio
+      3. Entre qué calles
+      4. Alguna referencia visible
+      
+      Ejemplo: "Morelos 234, Col. Centro, entre Hidalgo y Juárez, frente al Oxxo"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

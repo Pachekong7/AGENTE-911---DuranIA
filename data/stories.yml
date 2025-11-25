@@ -1,0 +1,144 @@
+# ============================================
+#PROTOCOLOS DE EMERGENCIAS 911 - P.A.K.I.S BOT - UNIVERSIDAD POLITECNICA DE GOMEZ PALACIO
+#LOS ARCHIVOS ESTAN DOCUEMENTADOS PARA MEJOR ENTENDIMIENTO
+# ============================================
+
+version: "3.1"
+
+stories:
+
+# ============================================
+# HISTORIAS CON IA (RESPUESTAS PERSONALIZADAS)
+# ============================================
+
+- story: emergencia incendio con IA
+  steps:
+  - intent: emergencia_incendio
+  - action: action_respuesta_inteligente
+
+- story: emergencia médica con IA
+  steps:
+  - intent: emergencia_medica
+  - action: action_respuesta_inteligente
+
+- story: emergencia seguridad con IA
+  steps:
+  - intent: emergencia_seguridad
+  - action: action_respuesta_inteligente
+
+- story: emergencia accidente con IA
+  steps:
+  - intent: emergencia_accidente
+  - action: action_respuesta_inteligente
+
+- story: emergencia intoxicación con IA
+  steps:
+  - intent: emergencia_intoxicacion
+  - action: action_respuesta_inteligente
+
+- story: emergencia ahogamiento con IA
+  steps:
+  - intent: emergencia_ahogamiento
+  - action: action_respuesta_inteligente
+
+- story: emergencia electrocución con IA
+  steps:
+  - intent: emergencia_electrocucion
+  - action: action_respuesta_inteligente
+
+- story: emergencia mordedura con IA
+  steps:
+  - intent: emergencia_mordedura
+  - action: action_respuesta_inteligente
+
+- story: emergencia parto con IA
+  steps:
+  - intent: emergencia_parto
+  - action: action_respuesta_inteligente
+
+- story: emergencia derrame con IA
+  steps:
+  - intent: emergencia_derrame
+  - action: action_respuesta_inteligente
+
+- story: emergencia sobredosis con IA
+  steps:
+  - intent: emergencia_sobredosis
+  - action: action_respuesta_inteligente
+
+- story: emergencia arma blanca con IA
+  steps:
+  - intent: emergencia_arma_blanca
+  - action: action_respuesta_inteligente
+
+- story: emergencia desastre natural con IA
+  steps:
+  - intent: emergencia_desastre_natural
+  - action: action_respuesta_inteligente
+
+- story: emergencia persona atrapada con IA
+  steps:
+  - intent: emergencia_atrapado
+  - action: action_respuesta_inteligente
+
+- story: persona no respira con IA
+  steps:
+  - intent: persona_no_respira
+  - action: action_respuesta_inteligente
+
+# ============================================
+# HISTORIAS CON PREGUNTAS DEL USUARIO
+# ============================================
+
+- story: usuario hace pregunta contextual
+  steps:
+  - intent: pregunta_usuario
+  - action: action_pregunta_contextual
+
+# ============================================
+# FLUJOS CON UBICACIÓN
+# ============================================
+
+- story: emergencia seguida de ubicación
+  steps:
+  - intent: emergencia_incendio
+  - action: action_respuesta_inteligente
+  - intent: proporcionar_ubicacion
+  - action: action_consejo_personalizado
+
+- story: ubicación seguida de pregunta
+  steps:
+  - intent: proporcionar_ubicacion
+  - action: action_consejo_personalizado
+  - intent: pregunta_usuario
+  - action: action_pregunta_contextual
+
+# ============================================
+# HISTORIAS BÁSICAS
+# ============================================
+
+- story: saludo inicial
+  steps:
+  - intent: saludar
+  - action: utter_saludar
+
+- story: despedida
+  steps:
+  - intent: despedida
+  - action: utter_despedida
+
+- story: usuario reporta cambio de estado
+  steps:
+  - intent: reportar_estado
+  - action: utter_mantener_calma
+
+- story: conversación completa
+  steps:
+  - intent: saludar
+  - action: utter_saludar
+  - intent: emergencia_incendio
+  - action: action_respuesta_inteligente
+  - intent: proporcionar_ubicacion
+  - action: action_consejo_personalizado
+  - intent: despedida
+  - action: utter_despedida

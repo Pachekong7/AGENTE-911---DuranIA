@@ -1,0 +1,46 @@
+# ============================================
+#PROTOCOLOS DE EMERGENCIAS 911 - P.A.K.I.S BOT - UNIVERSIDAD POLITECNICA DE GOMEZ PALACIO
+#LOS ARCHIVOS ESTAN DOCUMENTADOS PARA MEJOR ENTENDIMIENTO
+# ============================================
+version: "3.1"
+
+rules:
+
+# Regla basica de saludo
+- rule: Saludar siempre al inicio
+  steps:
+  - intent: saludar
+  - action: utter_saludar
+
+# Regla para cerrar emergencia cuando lleguen unidades
+- rule: Cerrar emergencia al confirmar llegada
+  steps:
+  - intent: confirmar_llegada_unidades
+  - action: action_cerrar_emergencia
+
+# Regla para responder preguntas del usuario
+- rule: Responder preguntas durante emergencia
+  steps:
+  - intent: pregunta_usuario
+  - action: action_pregunta_contextual
+
+# Regla para todas las emergencias 
+- rule: Procesar emergencias con IA
+  steps:
+  - or:
+    - intent: emergencia_incendio
+    - intent: emergencia_medica
+    - intent: emergencia_seguridad
+    - intent: emergencia_accidente
+    - intent: emergencia_intoxicacion
+    - intent: emergencia_ahogamiento
+    - intent: emergencia_electrocucion
+    - intent: emergencia_mordedura
+    - intent: emergencia_parto
+    - intent: emergencia_derrame
+    - intent: emergencia_sobredosis
+    - intent: emergencia_arma_blanca
+    - intent: emergencia_desastre_natural
+    - intent: emergencia_atrapado
+    - intent: persona_no_respira
+  - action: action_respuesta_inteligente
